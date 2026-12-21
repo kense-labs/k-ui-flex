@@ -3,10 +3,10 @@ import std;
 struct Item { basis: i64 = 0, grow: i64 = 0, enabled: bool = true, }
 struct Box { x: i64 = 0, y: i64 = 0, w: i64 = 0, h: i64 = 0, }
 struct Layout { cells: Box[64] = [Box { .. }; 64], count: i64 = 0, focus: i64 = -1, dirty: Box = Box { .. }, }
-fn flex_diagnostic(rc: i64) -> const u8[:] {
+inline fn flex_diagnostic(rc: i64) -> const u8[:] {
     if rc == 1 { return "invalid container"; } if rc == 2 { return "invalid item"; } return "ok";
 }
-fn merge(a: Box, b: Box) -> Box {
+inline fn merge(a: Box, b: Box) -> Box {
     if b.w == 0 || b.h == 0 { return a; } if a.w == 0 || a.h == 0 { return b; }
     let x = min(a.x, b.x); let y = min(a.y, b.y);
     return Box { x: x, y: y, w: max(a.x + a.w, b.x + b.w) - x, h: max(a.y + a.h, b.y + b.h) - y };
